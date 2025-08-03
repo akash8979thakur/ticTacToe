@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, View, Text,StatusBar, } from 'react-native';
+import { SafeAreaView, StyleSheet, View, Text,StatusBar, FlatList,Pressable,} from 'react-native';
 import Snackbar from 'react-native-snackbar';
 import icons from './components/icons';
+import { Icon } from 'react-native-vector-icons/Icon';
 function App() {
   const [isCross, setIsCross] = useState<boolean>(false);
   const [gameWinner, setGameWinner] = useState<string>('');
@@ -110,7 +111,7 @@ function App() {
              </View>
             ) : (
                 <View style={[
-                    styles.plyaerInfo,
+                    styles.playerInfo,
                     isCross ? styles.playerX : styles.playerO
                     ]}>
                  <Text style={styles.gameTurnTxt}>
@@ -129,7 +130,7 @@ function App() {
                 style={styles.card}
                 onPress={() => onChangeItem(index)}
                 >
-                    <Icons name = {item} />
+                    < Icon name = {item} />
                 </Pressable>
                 )}
             />
